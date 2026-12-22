@@ -1,0 +1,120 @@
+{
+ "criterios": {
+  "entreno": [
+   2017,
+   2023
+  ],
+  "prueba": [
+   2024,
+   2025
+  ],
+  "diasMinEntreno": 10,
+  "diasMinPrueba": 10,
+  "rutasMinPorCaso": 15,
+  "ndcgSobreAzarMin": 1.2,
+  "especiesMin": 30,
+  "ordenRutas": {
+   "spearmanMin": 0.5,
+   "diasRiqueza": 20,
+   "diasPrueba": 10
+  },
+  "estacionalidadSpearmanMin": 0.7
+ },
+ "ordenRutas": {
+  "rutas": 144,
+  "spearman": 0.856,
+  "spearmanDiasContraDias": 0.933,
+  "pasa": true
+ },
+ "especieAnual": {
+  "rutasComparables": 155,
+  "especies": 267,
+  "pasan": 263,
+  "mediana": 8.73,
+  "frenteAEsfuerzo": {
+   "ganaLaTasa": 260,
+   "de": 267,
+   "medianaEsfuerzo": 1.6
+  },
+  "pasa": true
+ },
+ "especieMes": [
+  {
+   "mes": 1,
+   "rutasComparables": 51,
+   "especies": 133,
+   "pasan": 130
+  },
+  {
+   "mes": 2,
+   "rutasComparables": 48,
+   "especies": 123,
+   "pasan": 118
+  },
+  {
+   "mes": 3,
+   "rutasComparables": 49,
+   "especies": 129,
+   "pasan": 122
+  },
+  {
+   "mes": 4,
+   "rutasComparables": 59,
+   "especies": 134,
+   "pasan": 131
+  },
+  {
+   "mes": 5,
+   "rutasComparables": 55,
+   "especies": 125,
+   "pasan": 122
+  },
+  {
+   "mes": 6,
+   "rutasComparables": 52,
+   "especies": 121,
+   "pasan": 117
+  },
+  {
+   "mes": 7,
+   "rutasComparables": 69,
+   "especies": 131,
+   "pasan": 126
+  },
+  {
+   "mes": 8,
+   "rutasComparables": 83,
+   "especies": 170,
+   "pasan": 166
+  },
+  {
+   "mes": 9,
+   "rutasComparables": 60,
+   "especies": 168,
+   "pasan": 165
+  },
+  {
+   "mes": 10,
+   "rutasComparables": 52,
+   "especies": 164,
+   "pasan": 156
+  },
+  {
+   "mes": 11,
+   "rutasComparables": 50,
+   "especies": 147,
+   "pasan": 141
+  },
+  {
+   "mes": 12,
+   "rutasComparables": 51,
+   "especies": 139,
+   "pasan": 133
+  }
+ ],
+ "estacionalidad": {
+  "especies": 188,
+  "pasan": 156,
+  "mediana": 0.86
+ }
+}

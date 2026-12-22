@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Galicia · WikiNatu</title>
+<meta name="description" content="Qué ruta de Galicia elegir para ver más especies de aves, o una en concreto, según el mes. Cifras de eBird e iNaturalist corregidas por esfuerzo y probadas con años que el cálculo no vio.">
+<meta name="theme-color" content="#14262b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314262b'/%3E%3Ccircle cx='21' cy='12' r='7' fill='%23f6ad1f'/%3E%3Cpath d='M0 32 11 13l6 9 4-5 11 15z' fill='%23f7ecd2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anton-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/portada.css">
+<link rel="stylesheet" href="css/catalogo.css?v=3">
+<script type="module" src="js/catalogo.js?v=3"></script>
+</head>
+<body class="cat">
+<header class="barra oscuro">
+  <a class="marca" href="./" aria-label="WikiNatu">WIKINATU</a>
+  <nav class="barra-nav" aria-label="Secciones">
+    <a href="#como">Cómo se prueba</a>
+    <a href="#fuentes">Fuentes</a>
+  </nav>
+  <a class="boton boton-tinta" href="ruta.html">Abrir el visor</a>
+</header>
+
+<main>
+<section class="cat-cabeza oscuro">
+  <p class="antetitulo">Catálogo · Galicia · aves</p>
+  <h1>¿Qué ruta, para qué ave y cuándo?</h1>
+  <p class="cat-entrada">Rutas de la Xunta cruzadas con 1,8 millones de observaciones de aves. La riqueza se mide con el mismo esfuerzo en todas, para que ganen las rutas buenas y no las más visitadas.</p>
+</section>
+
+<section class="cat-app" id="app" aria-label="Catálogo de rutas">
+  <div class="cat-mandos">
+    <div class="cat-modo" role="tablist" aria-label="Qué quieres saber">
+      <button type="button" role="tab" data-modo="riqueza" aria-selected="true">Más especies</button>
+      <button type="button" role="tab" data-modo="especie" aria-selected="false">Una especie</button>
+    </div>
+    <label class="cat-buscar" hidden>
+      <span>Especie</span>
+      <input id="sp-buscar" type="search" list="sp-lista" placeholder="Escribe: petirrojo, Erithacus…" autocomplete="off" spellcheck="false">
+      <datalist id="sp-lista"></datalist>
+    </label>
+    <div class="cat-meses" role="group" aria-label="Mes" hidden></div>
+  </div>
+
+  <div class="cat-cuerpo">
+    <div class="cat-mapa" id="mapa">
+      <canvas class="cat-relieve" aria-hidden="true"></canvas>
+      <canvas class="cat-rutas" role="img" aria-label="Mapa de Galicia con las rutas coloreadas"></canvas>
+      <p class="cat-carga" id="carga">Dibujando el relieve de Galicia…</p>
+      <div class="cat-leyenda" id="leyenda"></div>
+    </div>
+
+    <aside class="cat-panel" aria-live="polite">
+      <p class="cat-aviso" id="aviso"></p>
+      <figure class="cat-especie" id="especie" hidden></figure>
+      <h2 id="panel-titulo">Las diez con más especies</h2>
+      <ol class="cat-lista" id="lista"></ol>
+      <article class="cat-ficha" id="ficha" hidden></article>
+    </aside>
+  </div>
+</section>
+
+<section class="cat-texto" id="como">
+  <h2>Cómo se prueba</h2>
+  <p>Una ruta con muchas observaciones no es una ruta con muchas especies: es una ruta muy visitada. Aquí la riqueza de cada ruta se calcula con 20 visitas elegidas al azar, repetido 100 veces. La tasa de una especie es la parte de las visitas en que aparece.</p>
+  <p>Una cifra sale a esta página solo si pasa la prueba de años retenidos. El cálculo ve 2017 a 2023. Después se compara con 2024 y 2025, que no vio.</p>
+  <div id="prueba" class="cat-prueba"></div>
+</section>
+
+<section class="cat-texto" id="fuentes">
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Rutas: itinerarios de interés paisajístico, IET – Xunta de Galicia (IDEG). Son 266 itinerarios de paisaje, no los GR ni los PR.</li>
+    <li>Aves: GBIF, registros de 2017 a 2025 con coordenadas a menos de 500 m de la ruta. El 91 % viene de eBird (CC BY 4.0); el resto, de iNaturalist (CC BY-NC 4.0) y otros conjuntos.</li>
+    <li>Fotos de especies y nombres: iNaturalist, solo con licencia abierta y con autor.</li>
+    <li>Fotos de rutas: Wikimedia Commons, tomadas a menos de 1 km de la ruta, con licencia abierta y autor. No siempre muestran el propio camino.</li>
+    <li>Qué no hay: ninguna cifra por observador ni coordenadas de registros. Una ruta con menos de 20 días de datos lleva el aviso «pocos datos».</li>
+  </ul>
+</section>
+</main>
+
+<footer class="pie oscuro">
+  <p class="marca">WIKINATU</p>
+  <p><a href="./">Portada</a> · <a href="https://github.com/miguelferre/wikinatu">Código</a></p>
+</footer>
+</body>
+</html>

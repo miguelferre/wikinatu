@@ -1,0 +1,107 @@
+/* Catálogo: dirección Expedición. Anton y Barlow, tintas planas, papel crema. Los colores salen de base.css. */
+
+.cat { background: var(--papel); color: var(--tinta); }
+.cat-cabeza { padding: clamp(36px, 6vw, 80px) max(var(--gut, 20px), calc((100% - 1200px) / 2)) clamp(28px, 4vw, 48px); background: var(--tinta); }
+.cat-cabeza h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 1rem + 6.4vw, 6rem); line-height: .98; max-width: 14ch; text-wrap: balance; }
+.cat-cabeza .antetitulo { color: var(--ambar); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .86rem; margin-bottom: 12px; }
+.cat-entrada { margin-top: 1em; max-width: 40em; color: var(--suave-oscuro); text-wrap: pretty; }
+
+.cat-app { padding: clamp(18px, 3vw, 36px) max(var(--gut, 16px), calc((100% - 1200px) / 2)); }
+
+/* Mandos */
+.cat-mandos { display: grid; gap: 14px; margin-bottom: 16px; }
+.cat-modo { display: inline-flex; width: fit-content; max-width: 100%; border: 2px solid var(--tinta); }
+.cat-modo button { padding: 11px 18px; font: 600 1rem/1.1 "Barlow", sans-serif; color: var(--tinta); background: none; border: 0; cursor: pointer; transition: background-color var(--dur-rapida-salida, .12s) ease; }
+.cat-modo button[aria-selected="true"] { color: var(--crema); background: var(--tinta); }
+.cat-modo button:not([aria-selected="true"]):hover { background: var(--ambar); transition-duration: .08s; }
+.cat-buscar { display: grid; gap: 4px; max-width: 460px; font-weight: 600; font-size: .9rem; }
+.cat-buscar input { padding: 11px 12px; font: 500 1.05rem "Barlow", sans-serif; color: var(--tinta); background: var(--papel-claro); border: 2px solid var(--tinta); border-radius: 0; }
+.cat-buscar input:focus-visible { outline: 3px solid var(--ambar); outline-offset: 1px; }
+.cat-meses { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.cat-meses button { flex: 0 0 auto; min-width: 44px; padding: 9px 11px; font: 600 .95rem/1 "Barlow", sans-serif; color: var(--tinta); background: var(--papel-claro); border: 2px solid var(--linea-2); cursor: pointer; }
+.cat-meses button[aria-pressed="true"] { color: var(--tinta); background: var(--ambar); border-color: var(--tinta); }
+.cat-meses button.sin { color: var(--suave); border-style: dashed; }
+.cat button:focus-visible, .cat a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+
+/* Mapa y panel */
+.cat-cuerpo { display: grid; gap: 18px; align-items: start; }
+.cat-mapa { position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--tinta); overflow: hidden; border: 2px solid var(--tinta); }
+.cat-mapa canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cat-rutas { cursor: pointer; touch-action: manipulation; }
+.cat-carga { position: absolute; inset: auto 12px 12px; color: var(--crema); font-weight: 600; }
+.cat-carga[hidden] { display: none; }
+.cat-leyenda { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 8px 10px; background: rgb(20 38 43 / .86); color: var(--crema); font-size: .82rem; line-height: 1.35; }
+.cat-leyenda i { display: inline-block; width: 18px; height: 7px; margin-right: 5px; vertical-align: middle; border: 1px solid rgb(0 0 0 / .5); }
+.cat-leyenda span { display: inline-block; margin-right: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cat-leyenda b { display: block; margin-bottom: 3px; font-weight: 600; }
+
+.cat-panel h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.7rem; line-height: 1.05; margin: 0 0 10px; text-wrap: balance; }
+.cat-aviso { margin: 0 0 10px; padding: 9px 11px; font-size: .92rem; background: var(--papel-2); border-left: 4px solid var(--coral); }
+.cat-aviso:empty { display: none; }
+.cat-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: p; }
+.cat-lista li { counter-increment: p; }
+.cat-lista button { display: grid; grid-template-columns: 22px 52px 1fr auto; gap: 8px; align-items: center; width: 100%; padding: 9px 10px; text-align: left; font: 500 1rem/1.25 "Barlow", sans-serif; color: var(--tinta); background: var(--papel-claro); border: 2px solid transparent; cursor: pointer; transition: transform .15s ease-out, border-color .12s; }
+.cat-lista button::before { content: counter(p); font: 400 1.05rem "Anton", sans-serif; color: var(--coral-oscuro); }
+.cat-lista button:hover { border-color: var(--tinta); transform: translateX(3px); }
+.cat-lista button[aria-current="true"] { border-color: var(--tinta); background: var(--ambar-2); }
+.cat-lista small { display: block; color: var(--suave); font-size: .8rem; }
+.cat-lista b { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+.cat-ficha { margin-top: 16px; padding: 14px; background: var(--papel-claro); border: 2px solid var(--tinta); }
+.cat-ficha h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.5rem; line-height: 1.05; margin: 0 0 4px; }
+.cat-ficha .meta { color: var(--suave); font-size: .9rem; margin-bottom: 10px; }
+.cat-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.cat-cifras div { padding: 8px; background: var(--papel); }
+.cat-cifras b { display: block; font: 400 1.6rem/1 "Anton", sans-serif; font-variant-numeric: tabular-nums; }
+.cat-cifras span { font-size: .78rem; color: var(--suave); }
+.cat-barras { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; height: 70px; align-items: end; border-bottom: 2px solid var(--tinta); margin: 12px 0 18px; position: relative; }
+.cat-barras i { display: block; min-height: 1px; background: var(--turquesa); position: relative; }
+.cat-barras i.sel { background: var(--coral); }
+.cat-barras i::after { content: attr(data-m); position: absolute; left: 0; right: 0; top: 100%; margin-top: 3px; text-align: center; font: 600 .7rem/1 "Barlow", sans-serif; font-style: normal; color: var(--suave); }
+.cat-ficha h4 { margin: 8px 0 6px; font: 600 .95rem "Barlow", sans-serif; }
+.cat-esp { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.cat-esp li { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; }
+.cat-esp img, .cat-esp .sinfoto { width: 64px; height: 64px; object-fit: cover; background: var(--papel-2); }
+.cat-esp em { display: block; font-size: .78rem; color: var(--suave); }
+.cat-esp b { font-variant-numeric: tabular-nums; }
+.cat-credito { margin-top: 8px; font-size: .75rem; color: var(--suave); }
+
+/* Texto de método y fuentes */
+.cat-texto { padding: clamp(28px, 4vw, 56px) max(var(--gut, 20px), calc((100% - 760px) / 2)); border-top: 2px solid var(--tinta); }
+.cat-texto h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 1rem + 3vw, 3rem); margin-bottom: .5em; }
+.cat-texto p, .cat-texto li { max-width: 44em; text-wrap: pretty; margin-bottom: .7em; }
+.cat-prueba { display: grid; gap: 10px; margin-top: 14px; }
+.cat-prueba div { padding: 12px; background: var(--papel-claro); border-left: 6px solid var(--turquesa); }
+.cat-prueba b { display: block; font: 400 1.9rem/1 "Anton", sans-serif; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+
+@media (min-width: 900px) {
+  .cat-cuerpo { grid-template-columns: minmax(0, 1fr) 390px; }
+  .cat-panel { max-height: min(80vh, 760px); overflow: auto; padding-right: 4px; position: sticky; top: 12px; }
+  .cat-prueba { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .cat-lista button { transition: none; } .cat-lista button:hover { transform: none; } }
+
+.cat-especie { margin: 0 0 14px; background: var(--tinta); color: var(--crema); }
+.cat-especie img, .cat-especie .sinfoto.grande { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tinta-3); }
+.cat-especie figcaption { padding: 10px 12px 12px; display: grid; gap: 2px; }
+.cat-especie b { font: 400 1.6rem/1.05 "Anton", sans-serif; text-transform: uppercase; }
+.cat-especie em { color: var(--suave-oscuro); }
+.cat-especie small { color: var(--suave-oscuro); font-size: .76rem; }
+
+.cat-lista .mini { display: block; width: 52px; height: 52px; object-fit: cover; background: var(--papel-2); }
+.cat-fotoruta { margin: -14px -14px 12px; background: var(--tinta); color: var(--suave-oscuro); }
+.cat-fotoruta img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.cat-fotoruta figcaption { padding: 6px 10px 8px; font-size: .74rem; line-height: 1.35; }
+.cat-fotoruta a { color: var(--ambar-2); }
+
+.cat-panel { scroll-margin-top: 84px; }
+.cat-panel.con-ficha > :not(.cat-ficha) { display: none; }
+.cat-panel.con-ficha .cat-ficha { margin-top: 0; }
+.cat-volver { display: block; width: 100%; margin: 0 0 10px; padding: 9px 12px; text-align: left; font: 600 .95rem "Barlow", sans-serif; color: var(--crema); background: var(--tinta); border: 0; cursor: pointer; }
+.cat-volver:hover { color: var(--tinta); background: var(--ambar); }
+.cat-volver + .cat-fotoruta { margin-top: -10px; }
+.cat-volver + h3 { margin-top: 0; }
+@media (min-width: 900px) { .cat-panel { top: 84px; max-height: calc(100vh - 100px); } }
+
+.cat-fotoruta img { height: auto; max-height: 200px; }
+.cat-especie img { height: auto; }

@@ -4,7 +4,7 @@ export const TEXTOS = {
   es: {
     titulo_doc: 'WikiNatu: lo que vive junto a tu camino',
     saltar: 'Saltar al contenido',
-    nav_etiqueta: 'Secciones', nav_para: 'Para qué sirve', nav_idea: 'La idea', nav_lectura: 'Cómo se lee', nav_mes: 'Mes y sesgo', nav_guia: 'La guía', nav_metodo: 'Método',
+    nav_etiqueta: 'Secciones', nav_para: 'Para qué sirve', nav_idea: 'La idea', nav_lectura: 'Cómo se lee', nav_mes: 'Mes y sesgo', nav_guia: 'La guía', nav_metodo: 'Método', nav_catalogo: 'Catálogo',
     nav_visor: 'Abrir el visor',
     heroe_ante: 'El cuadro de la naturaleza de una ruta',
     heroe_titulo: 'Lo que vive <em>junto a tu camino</em>',
@@ -88,7 +88,7 @@ export const TEXTOS = {
   en: {
     titulo_doc: 'WikiNatu: what lives beside your path',
     saltar: 'Skip to content',
-    nav_etiqueta: 'Sections', nav_para: 'What it is for', nav_idea: 'The idea', nav_lectura: 'How to read it', nav_mes: 'Month and bias', nav_guia: 'The guide', nav_metodo: 'Method',
+    nav_etiqueta: 'Sections', nav_para: 'What it is for', nav_idea: 'The idea', nav_lectura: 'How to read it', nav_mes: 'Month and bias', nav_guia: 'The guide', nav_metodo: 'Method', nav_catalogo: 'Catalogue',
     nav_visor: 'Open the viewer',
     heroe_ante: 'The tableau of nature of a route',
     heroe_titulo: 'What lives <em>beside your path</em>',
