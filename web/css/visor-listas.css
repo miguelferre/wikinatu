@@ -3,7 +3,7 @@
 /* Inventario */
 .inventario-controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
 .grupos { display: flex; flex-wrap: wrap; gap: 4px; }
-.grupo { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 13px; color: var(--fg); font: 600 .94rem/1.1 var(--text); background: var(--papel-2); border: 0; cursor: pointer; transition: background-color var(--dur-rapida-salida) var(--ease-salida); }
+.grupo { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 10px; color: var(--fg); font: 600 .94rem/1.1 var(--text); background: var(--papel-2); border: 0; cursor: pointer; transition: background-color var(--dur-rapida-salida) var(--ease-salida); }
 .grupo:hover { background: var(--ambar-2); transition-duration: var(--dur-rapida); }
 .grupo[aria-pressed="true"] { color: var(--tinta); background: var(--ambar); }
 .grupo-n { color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }

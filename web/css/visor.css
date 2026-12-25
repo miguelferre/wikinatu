@@ -94,8 +94,8 @@ main:has(> .visor-arriba > .vacio:not([hidden])) + .pie { margin-top: 0; }
 .seccion-cabeza .texto { max-width: 64ch; margin-top: 8px; }
 @media (min-width: 1000px) {
   /* La nota ocupa el hueco que dejaba el título. */
-  .seccion-cabeza { display: grid; grid-template-columns: auto minmax(0, 46ch); align-items: end; justify-content: space-between; gap: 24px clamp(28px, 5vw, 80px); margin-bottom: 24px; }
-  .seccion-cabeza .texto { margin: 0 0 .5em; padding-top: 12px; border-top: 3px solid var(--tinta); }
+  #seccionInventario .seccion-cabeza { display: grid; grid-template-columns: auto minmax(0, 46ch); align-items: end; justify-content: space-between; gap: 24px clamp(28px, 5vw, 80px); margin-bottom: 24px; }
+  #seccionInventario .seccion-cabeza .texto { margin: 0 0 .5em; padding-top: 12px; border-top: 3px solid var(--tinta); }
 }
 .cuadro-caja { min-height: 120px; }
 .cuadro-credito { max-width: 72ch; margin-top: 10px; color: var(--muted); font-size: .85rem; line-height: 1.35; }

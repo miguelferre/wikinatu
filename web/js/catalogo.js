@@ -105,7 +105,7 @@ function lista(vals) {
     else if (!filas.length) aviso.textContent = 'Ninguna ruta tiene bastantes visitas con esta especie.';
   }
   filas.sort((a, b) => b.v.v - a.v.v);
-  ol.innerHTML = filas.slice(0, 10).map((x) => `<li><button type="button" data-id="${x.r.id}" ${x.r.id === S.sel ? 'aria-current="true"' : ''}>${miniRuta(x.r.id)}<span>${esc(x.r.nombre)}<small>${tipoTxt(x.r.tipo)} · ${km(x.r.km)} km · ${x.v.extra}</small></span><b>${x.v.texto.split(' ')[0]}${S.modo === 'riqueza' ? '' : ' %'}</b></button></li>`).join('');
+  ol.innerHTML = filas.slice(0, 10).map((x) => `<li><button type="button" data-id="${x.r.id}" ${x.r.id === S.sel ? 'aria-current="true"' : ''}>${miniRuta(x.r.id)}<span>${esc(x.r.nombre)}<small>${tipoTxt(x.r.tipo)} · ${km(x.r.km)}\u00a0km · ${x.v.extra.replaceAll(' ', '\u00a0')}</small></span><b>${x.v.texto.split(' ')[0]}${S.modo === 'riqueza' ? '' : ' %'}</b></button></li>`).join('');
 }
 
 const miniRuta = (id) => { const f = D.fotosRutas[id]; return f?.foto ? `<img class="mini" src="${esc(f.foto)}" alt="" loading="lazy" width="52" height="52">` : '<i class="mini"></i>'; };
