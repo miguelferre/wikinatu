@@ -2,6 +2,7 @@
 Escribe web/data/catalogo/fotos.json: {id: {es, en, foto, autor, licencia, taxon}}. Una consulta por segundo."""
 import json, time, urllib.parse, urllib.request
 from pathlib import Path
+from texto import arreglar
 
 DIR = Path(__file__).resolve().parents[2] / "web" / "data" / "catalogo"
 ABIERTAS = {"cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa", "cc-by-nd", "cc-by-nc-nd"}
@@ -27,7 +28,7 @@ for i, e in enumerate(esp):
         lic = (f.get("license_code") or "").lower()
         ficha = {"es": t.get("preferred_common_name"), "taxon": t["id"]}
         if f and lic in ABIERTAS:
-            ficha.update({"foto": f.get("medium_url"), "autor": f.get("attribution"), "licencia": lic})
+            ficha.update({"foto": f.get("medium_url"), "autor": arreglar(f.get("attribution")), "licencia": lic})
         out[e["id"]] = ficha
     except Exception as ex:
         print("fallo", e["id"], ex, flush=True)
