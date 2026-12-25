@@ -49,18 +49,25 @@ main { flex: 1; }
 
 /* Sin ruta */
 .vacio { padding: clamp(24px, 5vw, 56px) var(--gut); }
-.vacio-plancha { max-width: 760px; margin: 0 auto; padding: clamp(28px, 6vw, 64px); text-align: center; border: 1px solid var(--linea-2); }
+.vacio-plancha { max-width: 760px; background: var(--tinta); margin: 0 auto; padding: clamp(28px, 6vw, 64px); text-align: center; border: 1px solid var(--linea-2); }
 .antetitulo { color: var(--acento); font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.vacio-plancha h2 { margin: 10px 0 14px; font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); }
+.vacio-plancha h2 { margin: 12px 0 16px; font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); line-height: 1.16; }
 .vacio-plancha .texto { color: var(--muted); }
 .vacio-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 
+/* Sin ruta, lo oscuro llega al pie y las crestas de la portada cierran la página. */
+main:has(> .visor-arriba > .vacio:not([hidden])) { display: flex; flex-direction: column; }
+main:has(> .visor-arriba > .vacio:not([hidden])) > .visor-arriba { flex: 1; padding-bottom: clamp(150px, 25vw, 420px); background: var(--tinta) url(../img/crestas.webp) center bottom / max(760px, 100%) auto no-repeat; }
+main:has(> .visor-arriba > .vacio:not([hidden])) + .pie { margin-top: 0; }
+
 /* Plancha */
-.plancha { position: relative; margin: 0 var(--gut); background: var(--tinta); border: 1px solid var(--linea); outline: none; }
+.plancha { position: relative; container-type: inline-size; margin: 0 var(--gut); background: var(--tinta); border: 1px solid var(--linea); outline: none; }
 .plancha-lienzo { position: relative; width: 100%; height: clamp(420px, calc(100dvh - 150px), 960px); }
 .plancha-lienzo.lista { height: auto; aspect-ratio: auto; }
 .plancha-lienzo.cargando { background: var(--tinta-2); }
 .cartela { position: absolute; z-index: 2; width: min(304px, 40%); padding: 14px 18px 12px; color: var(--tinta); background: var(--papel-claro); --fg: var(--tinta); --muted: var(--suave); --acento: var(--coral-oscuro); }
+/* Dentro del marco graduado: su margen es el 3,4 % del ancho, entre 24 y 46 px (lamina.js). */
+@media (min-width: 861px) { .cartela { margin: calc(clamp(24px, 3.4cqw, 46px) + 14px); } }
 .cartela[data-esquina="nw"] { top: 0; left: 0; } .cartela[data-esquina="ne"] { top: 0; right: 0; }
 .cartela[data-esquina="sw"] { bottom: 0; left: 0; } .cartela[data-esquina="se"] { bottom: 0; right: 0; }
 .cartela-sup { color: var(--muted); font: 700 .72rem/1.2 var(--text); letter-spacing: .13em; text-transform: uppercase; }
@@ -85,6 +92,11 @@ main { flex: 1; }
 .seccion-cabeza { margin-bottom: 14px; }
 .seccion-cabeza h2 { font-size: clamp(2.8rem, 1.2rem + 7vw, 7.4rem); line-height: .98; }
 .seccion-cabeza .texto { max-width: 64ch; margin-top: 8px; }
+@media (min-width: 1000px) {
+  /* La nota ocupa el hueco que dejaba el título. */
+  .seccion-cabeza { display: grid; grid-template-columns: auto minmax(0, 46ch); align-items: end; justify-content: space-between; gap: 24px clamp(28px, 5vw, 80px); margin-bottom: 24px; }
+  .seccion-cabeza .texto { margin: 0 0 .5em; padding-top: 12px; border-top: 3px solid var(--tinta); }
+}
 .cuadro-caja { min-height: 120px; }
 .cuadro-credito { max-width: 72ch; margin-top: 10px; color: var(--muted); font-size: .85rem; line-height: 1.35; }
 
@@ -103,7 +115,9 @@ main { flex: 1; }
   .filtros { gap: 8px 16px; }
   .tira-grupo { flex-wrap: wrap; }
   .tira { flex-basis: 100%; }
-  .tira button { min-height: 30px; font-size: .72rem; letter-spacing: .02em; }
+  .tira { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tira button { min-height: 40px; font-size: 1rem; letter-spacing: .04em; }
+  #btnAnio { flex: 1; min-height: 40px; }
   .estado { width: 100%; margin-left: 0; text-align: left; }
   .plancha-lienzo { height: auto; aspect-ratio: 4 / 5; }
   .cartela { position: relative; width: auto; }

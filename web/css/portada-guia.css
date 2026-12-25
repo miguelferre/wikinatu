@@ -34,7 +34,8 @@
 
 @media (max-width: 899px) {
   .guia-rejilla { grid-template-columns: minmax(0, 1fr); }
-  .guia-paginas { height: 112vw; }
-  .pagina { width: 62%; }
-  .pagina-cuadro { left: 19%; }
+  /* En columna y a tresbolillo: cada hoja se ve entera. */
+  .guia-paginas { display: grid; gap: 18px; height: auto; padding-block: 12px; }
+  .pagina { position: relative; inset: auto; width: min(74%, 300px); }
+  .pagina-cuadro { justify-self: end; }
 }

@@ -1,10 +1,15 @@
 /* Catálogo: dirección Expedición. Anton y Barlow, tintas planas, papel crema. Los colores salen de base.css. */
 
 .cat { background: var(--papel); color: var(--tinta); }
-.cat-cabeza { padding: clamp(36px, 6vw, 80px) max(var(--gut, 20px), calc((100% - 1200px) / 2)) clamp(28px, 4vw, 48px); background: var(--tinta); }
-.cat-cabeza h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 1rem + 6.4vw, 6rem); line-height: .98; max-width: 14ch; text-wrap: balance; }
-.cat-cabeza .antetitulo { color: var(--ambar); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .86rem; margin-bottom: 12px; }
+.cat-cabeza { position: relative; isolation: isolate; overflow: hidden; padding: clamp(36px, 6vw, 80px) max(var(--gut, 20px), calc((100% - 1200px) / 2)) clamp(28px, 4vw, 48px); background: var(--tinta); }
+.cat-cabeza h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 1rem + 6.4vw, 6rem); line-height: 1.12; max-width: 14ch; text-wrap: balance; }
+.cat-cabeza .antetitulo { color: var(--ambar); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .86rem; margin-bottom: 14px; }
 .cat-entrada { margin-top: 1em; max-width: 40em; color: var(--suave-oscuro); text-wrap: pretty; }
+/* El sol y las crestas del cartel de la portada, en la mitad que quedaba vacía. */
+.cat-cabeza::before, .cat-cabeza::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.cat-cabeza::before { right: max(9%, calc((100% - 1200px) / 2 + 90px)); top: 17%; width: clamp(64px, 11vw, 150px); aspect-ratio: 1; background: var(--ambar); border-radius: 50%; }
+.cat-cabeza::after { right: 0; bottom: 0; width: 56%; aspect-ratio: 2400 / 1040; background: url(../img/crestas.webp) right bottom / 100% auto no-repeat; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
+.cat-cabeza > * { position: relative; }
 
 .cat-app { padding: clamp(18px, 3vw, 36px) max(var(--gut, 16px), calc((100% - 1200px) / 2)); }
 
@@ -35,25 +40,25 @@
 .cat-leyenda span { display: inline-block; margin-right: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cat-leyenda b { display: block; margin-bottom: 3px; font-weight: 600; }
 
-.cat-panel h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.7rem; line-height: 1.05; margin: 0 0 10px; text-wrap: balance; }
-.cat-aviso { margin: 0 0 10px; padding: 9px 11px; font-size: .92rem; background: var(--papel-2); border-left: 4px solid var(--coral); }
+.cat-panel h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.95rem; line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
+.cat-aviso { margin: 0 0 18px; padding: 9px 11px; font-size: .92rem; background: var(--papel-2); border-left: 4px solid var(--coral); }
 .cat-aviso:empty { display: none; }
 .cat-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: p; }
 .cat-lista li { counter-increment: p; }
-.cat-lista button { display: grid; grid-template-columns: 22px 52px 1fr auto; gap: 8px; align-items: center; width: 100%; padding: 9px 10px; text-align: left; font: 500 1rem/1.25 "Barlow", sans-serif; color: var(--tinta); background: var(--papel-claro); border: 2px solid transparent; cursor: pointer; transition: transform .15s ease-out, border-color .12s; }
-.cat-lista button::before { content: counter(p); font: 400 1.05rem "Anton", sans-serif; color: var(--coral-oscuro); }
+.cat-lista button { display: grid; grid-template-columns: 24px 60px 1fr auto; gap: 11px; align-items: center; width: 100%; padding: 6px 14px 6px 10px; text-align: left; font: 500 1rem/1.25 "Barlow", sans-serif; color: var(--tinta); background: var(--papel-claro); border: 2px solid transparent; cursor: pointer; transition: transform .15s ease-out, border-color .12s; }
+.cat-lista button::before { content: counter(p); font: 400 1.25rem/1 "Anton", sans-serif; color: var(--coral-oscuro); text-align: center; }
 .cat-lista button:hover { border-color: var(--tinta); transform: translateX(3px); }
 .cat-lista button[aria-current="true"] { border-color: var(--tinta); background: var(--ambar-2); }
-.cat-lista small { display: block; color: var(--suave); font-size: .8rem; }
-.cat-lista b { font-variant-numeric: tabular-nums; font-weight: 700; }
+.cat-lista small { display: block; margin-top: 2px; color: var(--suave); font-size: .82rem; text-wrap: balance; }
+.cat-lista b { font: 400 1.6rem/1 "Anton", sans-serif; font-variant-numeric: tabular-nums; }
 
 .cat-ficha { margin-top: 16px; padding: 14px; background: var(--papel-claro); border: 2px solid var(--tinta); }
-.cat-ficha h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.5rem; line-height: 1.05; margin: 0 0 4px; }
+.cat-ficha h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.85rem; line-height: 1.12; margin: 0 0 4px; }
 .cat-ficha .meta { color: var(--suave); font-size: .9rem; margin-bottom: 10px; }
 .cat-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
 .cat-cifras div { padding: 8px; background: var(--papel); }
-.cat-cifras b { display: block; font: 400 1.6rem/1 "Anton", sans-serif; font-variant-numeric: tabular-nums; }
-.cat-cifras span { font-size: .78rem; color: var(--suave); }
+.cat-cifras b { display: block; margin-bottom: 5px; font: 400 2rem/1 "Anton", sans-serif; font-variant-numeric: tabular-nums; }
+.cat-cifras span { display: block; font-size: .82rem; line-height: 1.25; color: var(--suave); }
 .cat-barras { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; height: 70px; align-items: end; border-bottom: 2px solid var(--tinta); margin: 12px 0 18px; position: relative; }
 .cat-barras i { display: block; min-height: 1px; background: var(--turquesa); position: relative; }
 .cat-barras i.sel { background: var(--coral); }
@@ -75,7 +80,8 @@
 .cat-prueba b { display: block; font: 400 1.9rem/1 "Anton", sans-serif; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
 
 @media (min-width: 900px) {
-  .cat-cuerpo { grid-template-columns: minmax(0, 1fr) 390px; }
+  .cat-entrada { max-width: min(30em, 42vw); }
+  .cat-cuerpo { grid-template-columns: minmax(0, 1fr) 420px; }
   .cat-panel { max-height: min(80vh, 760px); overflow: auto; padding-right: 4px; position: sticky; top: 12px; }
   .cat-prueba { grid-template-columns: repeat(3, 1fr); }
 }
@@ -88,7 +94,9 @@
 .cat-especie em { color: var(--suave-oscuro); }
 .cat-especie small { color: var(--suave-oscuro); font-size: .76rem; }
 
-.cat-lista .mini { display: block; width: 52px; height: 52px; object-fit: cover; background: var(--papel-2); }
+.cat-lista .mini { display: block; width: 60px; height: 60px; object-fit: cover; }
+/* Sin foto: las crestas de la casa en lugar de un cuadro liso. */
+.cat-lista .mini, .cat-esp .sinfoto { background: var(--tinta-2) url(../img/crestas.webp) 62% 100% / 250% auto no-repeat; }
 .cat-fotoruta { margin: -14px -14px 12px; background: var(--tinta); color: var(--suave-oscuro); }
 .cat-fotoruta img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .cat-fotoruta figcaption { padding: 6px 10px 8px; font-size: .74rem; line-height: 1.35; }
@@ -97,11 +105,21 @@
 .cat-panel { scroll-margin-top: 84px; }
 .cat-panel.con-ficha > :not(.cat-ficha) { display: none; }
 .cat-panel.con-ficha .cat-ficha { margin-top: 0; }
-.cat-volver { display: block; width: 100%; margin: 0 0 10px; padding: 9px 12px; text-align: left; font: 600 .95rem "Barlow", sans-serif; color: var(--crema); background: var(--tinta); border: 0; cursor: pointer; }
+.cat-volver { display: block; width: calc(100% + 28px); margin: -14px -14px 14px; padding: 12px 14px; text-align: left; font: 600 .95rem "Barlow", sans-serif; color: var(--crema); background: var(--tinta); border: 0; cursor: pointer; }
 .cat-volver:hover { color: var(--tinta); background: var(--ambar); }
-.cat-volver + .cat-fotoruta { margin-top: -10px; }
+.cat-volver + .cat-fotoruta { margin-top: -14px; }
 .cat-volver + h3 { margin-top: 0; }
 @media (min-width: 900px) { .cat-panel { top: 84px; max-height: calc(100vh - 100px); } }
 
 .cat-fotoruta img { height: auto; max-height: 200px; }
 .cat-especie img { height: auto; }
+
+/* El pie de la portada, también aquí. */
+.pie { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 18px max(var(--gut, 20px), calc((100% - 1200px) / 2)) 26px; font-size: .94rem; }
+.pie .marca { color: var(--ambar); }
+
+@media (max-width: 899px) {
+  .cat-cabeza { padding-bottom: 46vw; }
+  .cat-cabeza::before { top: auto; right: 12%; bottom: 24vw; width: 17vw; }
+  .cat-cabeza::after { width: 100%; -webkit-mask-image: none; mask-image: none; }
+}

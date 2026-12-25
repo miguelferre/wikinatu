@@ -18,7 +18,12 @@ function observaciones(datos) {
 
 function perfilReal(lam, datos) {
   const ruta = datos.ruta;
-  if (lam.dem && !lam.dem.sinDatos) return perfilDe(ruta, lam.dem.altura);
+  if (lam.dem && !lam.dem.sinDatos) {
+    // La ruta de la portada está simplificada y mide menos: los km se llevan a los de la ruta entera.
+    const perfil = perfilDe(ruta, lam.dem.altura);
+    const f = ruta.at(-1).km / perfil.at(-1).km;
+    return perfil.map((p) => ({ ...p, km: p.km * f }));
+  }
   return ruta.map((p) => ({ km: p.km, alt: p.alt }));
 }
 
@@ -102,7 +107,9 @@ export function iniciarAnatomia(datos) {
     const rotulo = et.querySelector('text').getBoundingClientRect();
     llamada(capaC, 6, t('p6_t'), base.width * 0.84, base.height * 0.8, -1);
     llamada(capaC, 7, t('p7_t'), rotulo.left - base.left - 6, rotulo.top - base.top + rotulo.height * 0.42, -1);
-    llamada(capaC, 8, t('p8_t'), guia.right - base.left + 6, guia.top + guia.height * 0.55 - base.top);
+    // Cerca del borde derecho la llamada va al otro lado, para no salirse del papel.
+    const alBorde = guia.right - base.left > base.width * 0.8;
+    llamada(capaC, 8, t('p8_t'), (alBorde ? guia.left - 6 : guia.right + 6) - base.left, guia.top + guia.height * 0.55 - base.top, alBorde ? -1 : 1);
   }
 
   function pintarCuadro() {

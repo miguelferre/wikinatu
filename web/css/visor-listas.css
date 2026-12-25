@@ -3,7 +3,7 @@
 /* Inventario */
 .inventario-controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
 .grupos { display: flex; flex-wrap: wrap; gap: 4px; }
-.grupo { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; color: var(--fg); font: 600 .94rem/1.1 var(--text); background: var(--papel-2); border: 0; cursor: pointer; transition: background-color var(--dur-rapida-salida) var(--ease-salida); }
+.grupo { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 13px; color: var(--fg); font: 600 .94rem/1.1 var(--text); background: var(--papel-2); border: 0; cursor: pointer; transition: background-color var(--dur-rapida-salida) var(--ease-salida); }
 .grupo:hover { background: var(--ambar-2); transition-duration: var(--dur-rapida); }
 .grupo[aria-pressed="true"] { color: var(--tinta); background: var(--ambar); }
 .grupo-n { color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
@@ -16,16 +16,16 @@
 .esp-abrir { display: block; width: 100%; padding: 0; overflow: hidden; background: var(--tinta-2); border: 0; cursor: pointer; }
 .esp-abrir img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: filter var(--dur-media-salida) var(--ease-salida); }
 .esp-abrir:hover img { filter: brightness(1.08); transition-duration: var(--dur-media); }
-.esp-texto { display: flex; flex: 1; flex-direction: column; padding: 9px 12px 11px; }
+.esp-texto { display: flex; flex: 1; flex-direction: column; padding: 11px 14px 13px; }
 .esp-grupo { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .84rem; font-weight: 600; line-height: 1.2; }
 .esp-num { margin-left: auto; font-variant-numeric: lining-nums tabular-nums; }
-.esp-nombre { margin-top: 6px; font-size: 1.32rem; line-height: 1.06; }
+.esp-nombre { margin-top: 8px; font-size: 1.42rem; line-height: 1.14; }
 .esp-titulo { padding: 0; color: var(--fg); font: inherit; letter-spacing: inherit; text-align: left; text-transform: inherit; background: none; border: 0; cursor: pointer; }
 .esp-titulo:hover { color: var(--coral-oscuro); }
 .esp-local { margin-top: 3px; font-size: 1rem; font-weight: 600; }
 .esp-cientifico { margin-top: 2px; color: var(--muted); font-size: .98rem; line-height: 1.2; }
-.esp-obs { margin-top: 6px; font-size: .94rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
-.esp-autor { margin-top: auto; padding-top: 6px; overflow: hidden; color: var(--muted); font-size: .76rem; line-height: 1.25; overflow-wrap: anywhere; }
+.esp-obs { margin-top: auto; padding-top: 12px; color: var(--coral-oscuro); font-size: 1.04rem; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+.esp-autor { min-height: calc(2.5em + 6px); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--linea); overflow: hidden; color: var(--muted); font-size: .76rem; line-height: 1.25; overflow-wrap: anywhere; }
 .esp-enlace { margin-top: 3px; font-size: .92rem; }
 .especie.sin-foto { background: var(--papel-2); }
 .especie.sin-foto .esp-nombre { margin-top: 12px; font-size: 1.55rem; }
